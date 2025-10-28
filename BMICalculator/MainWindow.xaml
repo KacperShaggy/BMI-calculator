@@ -1,0 +1,56 @@
+﻿<Window x:Class="BMICalculator.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Identyfikator użytkownika" Height="450" Width="700">
+    <Grid>
+        <!-- Nagłówek -->
+        <TextBlock HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,10,0,0" FontSize="16" FontWeight="Bold">Id użytkownika – sam wpisuje swoje id</TextBlock>
+
+        <!-- Wprowadzenie danych użytkownika -->
+        <TextBlock HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,40,0,0">ID użytkownika:</TextBlock>
+        <TextBox x:Name="UserIdTextBox" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="150,40,0,0" Width="100" Height="25"/>
+
+        <TextBlock HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,80,0,0">Waga (kg):</TextBlock>
+        <TextBox x:Name="WeightTextBox" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="150,80,0,0" Width="100" Height="25"/>
+
+        <TextBlock HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,120,0,0">Wzrost (cm):</TextBlock>
+        <TextBox x:Name="HeightTextBox" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="150,120,0,0" Width="100" Height="25"/>
+
+        <TextBlock HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,160,0,0">Wiek:</TextBlock>
+        <TextBox x:Name="AgeTextBox" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="150,160,0,0" Width="100" Height="25"/>
+
+        <TextBlock HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,200,0,0">Płeć:</TextBlock>
+        <ComboBox x:Name="GenderComboBox" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="150,200,0,0" Width="100" Height="25">
+            <ComboBoxItem Content="Mężczyzna"/>
+            <ComboBoxItem Content="Kobieta"/>
+        </ComboBox>
+
+        <TextBlock HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,240,0,0">Obwód talii:</TextBlock>
+        <TextBox x:Name="WaistTextBox" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="150,240,0,0" Width="100" Height="25"/>
+
+        <TextBlock HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,280,0,0">Obwód bioder:</TextBlock>
+        <TextBox x:Name="HipTextBox" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="150,280,0,0" Width="100" Height="25"/>
+
+        <!-- Przyciski -->
+        <Button x:Name="CalculateButton" Content="Oblicz" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="300,80,0,0" Width="75" Height="30" Click="CalculateButton_Click"/>
+        <Button x:Name="SaveButton" Content="Zapisz wynik" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="300,120,0,0" Width="100" Height="30" Click="SaveButton_Click"/>
+        <Button x:Name="ExportButton" Content="Eksportuj CSV" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="300,160,0,0" Width="100" Height="30" Click="ExportButton_Click"/>
+        <Button x:Name="ClearButton" Content="Wyczyść" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="300,200,0,0" Width="75" Height="30" Click="ClearButton_Click"/>
+
+        <!-- Wyniki -->
+        <TextBlock HorizontalAlignment="Left" VerticalAlignment="Top" Margin="450,80,0,0">BMI:</TextBlock>
+        <TextBox x:Name="BmiResultText" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="500,80,0,0" Width="150" Height="25" IsReadOnly="True"/>
+
+        <TextBlock HorizontalAlignment="Left" VerticalAlignment="Top" Margin="450,120,0,0">Kategoria:</TextBlock>
+        <TextBox x:Name="CategoryText" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="500,120,0,0" Width="150" Height="25" IsReadOnly="True"/>
+
+        <TextBlock HorizontalAlignment="Left" VerticalAlignment="Top" Margin="450,160,0,0">WHR:</TextBlock>
+        <TextBox x:Name="WhrResultText" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="500,160,0,0" Width="150" Height="25" IsReadOnly="True"/>
+
+        <TextBlock HorizontalAlignment="Left" VerticalAlignment="Top" Margin="450,200,0,0">BMR:</TextBlock>
+        <TextBox x:Name="BmrResultText" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="500,200,0,0" Width="150" Height="25" IsReadOnly="True"/>
+
+        <!-- DataGrid -->
+        <DataGrid x:Name="HistoryDataGrid" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,320,10,10" Height="100" AutoGenerateColumns="True" />
+    </Grid>
+</Window>
